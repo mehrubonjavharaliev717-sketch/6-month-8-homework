@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+<div class="row row-cols-1 row-cols-md-8 g-4">
+                <div class="col">
+                    <div class="card h-100">
+                        {% if book.image %}
+                        <img src="{{ book.image.url }}" class="card-img-top" alt="...">
+                        {% else %}
+                        <img src="https://www.shutterstock.com/image-vector/image-not-found-failure-network-260nw-2330163829.jpg" class="card-img-top" alt="...">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ book.name }}</h5>
+                            <p class="card-text">{{ book.text|linebreaksbr }}</p>
+                        </div>
+                        <div class="card-footer">
+                            <small class="text-muted">{{ book.updated }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+{% endblock content %}
